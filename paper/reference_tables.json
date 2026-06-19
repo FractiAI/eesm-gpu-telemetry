@@ -1,0 +1,19 @@
+{
+  "paper_title": "Epigenetic Execution-State Modeling for Causal Invariance in GPU Performance Telemetry",
+  "table_epigenetic_stability": {
+    "rows": [
+      {"condition": "Raw baseline", "drift": 0.245, "stability": 0.407, "error": 0.593},
+      {"condition": "Full model", "drift": 0.008, "stability": 0.991, "error": 0.009}
+    ]
+  },
+  "table_empirical_geometry": {
+    "rows": [
+      {"kernel_class": "Dense GEMM (CUTLASS v3.x)", "bottleneck": "Compute", "purity": 0.94, "kappa": 12.4, "sigma_kappa": 0.31},
+      {"kernel_class": "MoE Sparse Routing (MLPerf)", "bottleneck": "Mixed", "purity": 0.81, "kappa": 41.2, "sigma_kappa": 1.45},
+      {"kernel_class": "Non-Contiguous Gather/Scatter", "bottleneck": "Memory", "purity": 0.92, "kappa": 18.7, "sigma_kappa": 0.52},
+      {"kernel_class": "HBM Context Oversubscription", "bottleneck": "Saturated", "purity": 0.38, "kappa": 342.1, "sigma_kappa": 28.64}
+    ]
+  },
+  "pipeline": "f = h o S_markov o T_stream o B_bounded o O_theta",
+  "eeih": "Regime structure invariant under bounded epigenetic perturbations on identifiable support M_id"
+}

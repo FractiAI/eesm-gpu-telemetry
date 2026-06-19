@@ -1,0 +1,8 @@
+# Epigenetic Execution-State Modeling — GPU Telemetry Pipeline
+
+See README.md. Quick start:
+
+1. python tools/fetch_trace_corpus.py --demo
+2. python tools/verify_audit.py
+
+LaTeX source: paper/EESM_GPU_TELEMETRY.tex (acmart sigplan)

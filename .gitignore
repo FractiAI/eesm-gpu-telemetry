@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+data/traces/*.jsonl
+!data/traces/.gitkeep
+raw_outputs/*.json
+!raw_outputs/.gitkeep

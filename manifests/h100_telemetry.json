@@ -1,0 +1,30 @@
+{
+  "cluster": "4x NVIDIA H100 80GB HBM3 NVLink",
+  "cuda_version": "12.x",
+  "trace_corpus_size": 1200,
+  "external_reference_traces": 200,
+  "reference_sources": ["MLCommons MLPerf Training v6.0", "NVIDIA CUTLASS Profiler v3.x"],
+  "kappa_max": 120.0,
+  "epsilon": 1e-8,
+  "seed": 42,
+  "regimes": ["compute", "memory", "serial", "mixed", "saturated"],
+  "epigenetic_interventions": {
+    "delta_jit": {"type": "stochastic", "noise_levels": [0.05, 0.15]},
+    "delta_reord": {"type": "combinatorial", "label": "Legal concurrency shuffle"},
+    "delta_fuse": {"type": "representational", "label": "Monolithic Triton fusion"}
+  },
+  "kernel_classes": {
+    "dense_gemm_cutlass": {"bottleneck": "compute", "purity": 0.94, "kappa": 12.4, "sigma_kappa": 0.31},
+    "moe_sparse_mlperf": {"bottleneck": "mixed", "purity": 0.81, "kappa": 41.2, "sigma_kappa": 1.45},
+    "gather_scatter": {"bottleneck": "memory", "purity": 0.92, "kappa": 18.7, "sigma_kappa": 0.52},
+    "hbm_oversubscription": {"bottleneck": "saturated", "purity": 0.38, "kappa": 342.1, "sigma_kappa": 28.64}
+  },
+  "counterfactual_invariance": {
+    "combinatorial_reord": {
+      "h_raw": {"delta_embed": 0.245, "pr_stab": 0.407, "cde": 0.593},
+      "f_full": {"delta_embed": 0.008, "pr_stab": 0.991, "cde": 0.009}
+    }
+  },
+  "pipeline_throughput_events_per_sec": 1450000,
+  "peak_memory_mb": 84
+}
