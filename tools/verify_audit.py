@@ -41,6 +41,13 @@ def main() -> None:
     manifest = load_manifest(Path(args.manifest))
     fetch_meta = json.loads((ROOT / "raw_outputs" / "fetch_manifest.json").read_text())
     segments = load_all_traces(fetch_meta)
+    empirical = {
+        "data_source": fetch_meta.get("data_source", fetch_meta.get("mode", "unknown")),
+        "fetch_mode": fetch_meta.get("mode", "unknown"),
+        "reference_sources": fetch_meta.get("reference_sources", []),
+        "n_segments": len(segments),
+        "kernel_classes": sorted({s.kernel_class for s in segments}),
+    }
     kappa_max = manifest.get("kappa_max", 120.0)
 
     full = EpigeneticPipeline(kappa_max=kappa_max)
@@ -120,6 +127,7 @@ def main() -> None:
     audit = {
         "eeih_hypothesis": "Regime structure invariant under bounded epigenetic perturbations on M_id",
         "pipeline_composition": "f = h o S_markov o T_stream o B_bounded o O_theta",
+        "empirical_data": empirical,
         "full_pipeline": {
             "pcs": round(r_full.pcs, 3),
             "kappa": round(r_full.kappa, 2),
@@ -141,6 +149,8 @@ def main() -> None:
     out.write_text(json.dumps(audit, indent=2), encoding="utf-8")
 
     print("=== EESM Audit Ledger ===")
+    print(f"Data: {empirical['data_source']} ({empirical['fetch_mode']})")
+    print(f"Segments: {empirical['n_segments']}")
     print(f"Full pipeline PCS: {audit['full_pipeline']['pcs']}")
     print(f"Raw baseline PCS: {audit['raw_baseline']['pcs']}")
     print(f"Support: {audit['full_pipeline']['support']}")

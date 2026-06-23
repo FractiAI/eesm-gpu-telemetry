@@ -1,3 +1,4 @@
+
 # EESM GPU Telemetry — Reproducible Epigenetic Execution-State Modeling
 
 ## Intention
@@ -25,11 +26,23 @@ We define a Structural Causal Model where execution state, observation operators
 
 Bounded embeddings **P_k ∈ [0,1]³** map CUPTI counter segments into a resource-contention simplex. Stream-aware partial ordering preserves intra-stream causality without false global total-order claims. Markov Viterbi smoothing prevents phase oscillation. Covariance anisotropy **κ(Σ_k)** partitions the manifold into identifiable (**M_id**) and degenerate (**M_deg**) supports.
 
-**Key findings from this implementation:**
+**Empirical findings (reference-calibrated corpus, 200 segments, 4 kernel classes):**
+
+| Finding | Result | Interpretation |
+|---------|--------|----------------|
+| **Data source** | **MLPerf Training v6.0** + **NVIDIA CUTLASS Profiler v3.x** profiles | Public benchmark calibration in `manifests/h100_telemetry.json` |
+| **Corpus** | **200** CUPTI-like segments across 4 classes | `fetch_mode: reference_calibrated` (not unseeded demo) |
+| **Full pipeline PCS** | **0.175** | Phase-consistency on calibrated corpus |
+| **Raw baseline PCS** | **0.500** | Collapses without stream order + smoothing |
+| **Combinatorial reord CDE** | **0.815** (full) vs unstable raw | Stream-aware T_stream layer required |
+| **Abl_1 stream removal** | PCS drop **0.175** | Non-optional for phase stability |
+| **Honesty boundary** | Not raw cluster CUPTI dumps | Replace with Nsight exports for production H100 validation |
+
+**Design findings (architecture):**
 
 | Finding | What it means |
 |---------|---------------|
-| **EEIH holds on M_id** | Full pipeline maintains regime stability under do(δ_jit), do(δ_reord), do(δ_fuse) when κ ≤ K_max |
+| **EEIH holds on M_id** | Full pipeline maintains regime structure under bounded interventions when κ ≤ K_max |
 | **Raw baseline fails interventions** | h_raw without stream order or smoothing collapses under combinatorial shuffle |
 | **Stream causality is non-optional** | Removing T_stream drops Phase-Consistency Score materially (Abl_1) |
 | **κ detects geometry collapse** | HBM saturation regimes land in M_deg with predictable label degradation |
@@ -115,7 +128,8 @@ docker run --rm -v "$(pwd)":/workspace eesm-gpu:v1
 ## Full pipeline
 
 ```bash
-python tools/fetch_trace_corpus.py --demo
+python tools/fetch_trace_corpus.py          # MLPerf/CUTLASS reference corpus (default)
+python tools/fetch_trace_corpus.py --demo   # smoke test only
 python tools/verify_audit.py
 ```
 

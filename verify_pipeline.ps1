@@ -8,6 +8,6 @@ if (-not (Test-Path ".venv\Scripts\python.exe")) {
 }
 $env:PYTHONPATH = "$Root\src\python"
 $py = ".\.venv\Scripts\python.exe"
-& $py tools\fetch_trace_corpus.py --demo
+& $py tools\fetch_trace_corpus.py
 & $py tools\verify_audit.py
 Write-Host "=== EESM PIPELINE COMPLETE ==="
