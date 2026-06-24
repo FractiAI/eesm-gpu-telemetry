@@ -50,6 +50,12 @@ Bounded embeddings **P_k ∈ [0,1]³** map CUPTI counter segments into a resourc
 
 Full treatment: [`paper/EESM_GPU_TELEMETRY.md`](paper/EESM_GPU_TELEMETRY.md) · LaTeX: [`paper/EESM_GPU_TELEMETRY.tex`](paper/EESM_GPU_TELEMETRY.tex)
 
+### Recursive attention loop anchor (June 2026)
+
+**Synthesis:** [WP-2026-ATTENTION-RECURSIVE-LOOP](https://www.ssvibelandiaquestfest24x365.com/whitepaper/recursive-attention-loop) · Catalog: [FractiAI/psw.vibelandia.sing13](https://github.com/FractiAI/psw.vibelandia.sing13)
+
+**Layer:** `silicon_epigenetic_metaphor` · **Validation tier:** `causal_support_preliminary` · Integrated validation: `npm run research:recursive-attention-causality`.
+
 ---
 
 ## Primer — concepts before you run anything
